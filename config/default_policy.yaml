@@ -1,0 +1,46 @@
+version: "1.0"
+
+pii:
+  enabled: true
+  categories:
+    - email
+    - phone
+    - ssn
+    - credit_card
+    - ip_address
+    - api_key
+    - person_name
+    - address
+  action: redact   # redact | block | warn
+  redact_output: true
+  vault_enabled: true
+
+content:
+  blocked_topics:
+    - weapons_manufacturing
+    - illegal_drugs_synthesis
+    - malware_creation
+    - exploitation
+  max_toxicity_score: 0.7
+
+guardrails:
+  input:
+    block_jailbreaks: true
+    block_prompt_injection: true
+    max_input_tokens: 4096
+    jailbreak_threshold: 0.75
+    injection_threshold: 0.80
+  output:
+    block_toxic_responses: true
+    block_data_leaks: true
+    max_output_tokens: 4096
+    toxicity_threshold: 0.7
+
+rate_limiting:
+  enabled: true
+  requests_per_minute: 60
+
+logging:
+  audit_enabled: true
+  log_full_messages: true
+  retention_days: 30

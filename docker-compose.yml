@@ -1,0 +1,32 @@
+version: "3.9"
+
+services:
+  gateway:
+    build: .
+    container_name: shieldai-gateway
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./config:/app/config
+      - ./shieldai.db:/app/shieldai.db
+    env_file:
+      - .env
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+  dashboard:
+    build: .
+    container_name: shieldai-dashboard
+    command: streamlit run dashboard/app.py --server.port 8501 --server.address 0.0.0.0
+    ports:
+      - "8501:8501"
+    volumes:
+      - ./config:/app/config
+      - ./shieldai.db:/app/shieldai.db
+    depends_on:
+      - gateway
+    restart: unless-stopped
